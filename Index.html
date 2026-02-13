@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>For Dips ❤️</title>
+    <style>
+        :root {
+            --cocoa: #3d1f16;
+            --truffle: #603913;
+            --rose: #e5383b;
+            --cream: #fff5e1;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, var(--cream) 0%, #ffecda 100%);
+            font-family: 'Playfair Display', serif;
+            overflow: hidden;
+            text-align: center;
+            color: var(--cocoa);
+        }
+
+        #valentine-card {
+            width: 85%;
+            max-width: 400px;
+            padding: 40px 20px;
+            background: rgba(255, 255, 255, 0.7);
+            border-radius: 30px;
+            backdrop-filter: blur(10px);
+            border: 2px solid var(--truffle);
+            box-shadow: 0 20px 40px rgba(61, 31, 22, 0.15);
+            z-index: 10;
+        }
+
+        .main-icon {
+            font-size: 50px;
+            margin-bottom: 20px;
+            filter: drop-shadow(0 5px 10px rgba(0,0,0,0.1));
+        }
+
+        h1 {
+            font-size: 1.6rem;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        p.sub-line {
+            font-size: 1rem;
+            margin-bottom: 35px;
+            font-style: italic;
+            color: var(--truffle);
+        }
+
+        .btn-wrapper {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            height: 60px;
+            position: relative;
+        }
+
+        button {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            font-family: inherit;
+        }
+
+        #yes-btn {
+            background-color: var(--rose);
+            color: white;
+            box-shadow: 0 5px 15px rgba(229, 56, 59, 0.4);
+        }
+
+        #no-btn {
+            background-color: var(--cocoa);
+            color: white;
+            position: relative;
+        }
+
+        #cheeky-msg {
+            margin-top: 25px;
+            font-weight: bold;
+            color: var(--rose);
+            height: 20px;
+        }
+
+        /* Success Screen */
+        #success-screen {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: radial-gradient(circle, var(--truffle), var(--cocoa));
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 100;
+            color: var(--cream);
+        }
+
+        .fade-in {
+            animation: fadeIn 1.5s ease-out forwards;
+            opacity: 0;
+        }
+
+        @keyframes fadeIn {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .floating-element {
+            position: absolute;
+            bottom: -50px;
+            pointer-events: none;
+            animation: floatUp linear infinite;
+        }
+
+        @keyframes floatUp {
+            to { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div id="valentine-card">
+        <div class="main-icon">🍫🌹</div>
+        <h1>Hey Dips,</h1>
+        <p class="sub-line">You're sweeter than a truffle and fresher than a rose. I was thinking... maybe we could "dip" into a date?</p>
+        
+        <div class="btn-wrapper">
+            <button id="yes-btn" onclick="celebrate()">YES</button>
+            <button id="no-btn" onmouseover="dodge()" onclick="dodge()">NO</button>
+        </div>
+        
+        <p id="cheeky-msg"></p>
+    </div>
+
+    <div id="success-screen">
+        <div class="main-icon fade-in">✨🍫✨</div>
+        <h2 class="fade-in" style="font-size: 2.2rem; margin-bottom: 5px;">Perfect Choice, Dips!</h2>
+        <p class="fade-in" style="font-style: italic; animation-delay: 0.8s; font-size: 1.2rem; color: #ffca3a;">
+            "You aren't just a treat, you're the whole dessert."
+        </p>
+        <p class="fade-in" style="font-size: 0.9rem; margin-top: 20px; animation-delay: 1.6s; opacity: 0.8;">
+            Get ready. It's going to be a sweet one.
+        </p>
+        
+        <audio id="vibe-song" loop>
+            <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3" type="audio/mpeg">
+        </audio>
+    </div>
+
+    <script>
+        let noCount = 0;
+        const noBtn = document.getElementById('no-btn');
+        const yesBtn = document.getElementById('yes-btn');
+        const msg = document.getElementById('cheeky-msg');
+        const audio = document.getElementById('vibe-song');
+
+        function dodge() {
+            noCount++;
+            
+            // Strategic relocation
+            const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+            const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+            
+            noBtn.style.position = 'fixed';
+            noBtn.style.left = x + 'px';
+            noBtn.style.top = y + 'px';
+
+            // Make 'Yes' button bigger to tempt her
+            const scale = 1 + (noCount * 0.15);
+            yesBtn.style.transform = `scale(${scale})`;
+
+            if (noCount >= 5) {
+                msg.innerText = "Thak gaye? Yes kardo ab! 😉";
+            }
+        }
+
+        function celebrate() {
+            document.getElementById('valentine-card').style.display = 'none';
+            document.getElementById('success-screen').style.display = 'flex';
+            
+            // Play the song
+            audio.play();
+
+            // Create floating chocolates and roses
+            setInterval(spawnIcons, 350);
+        }
+
+        function spawnIcons() {
+            const icons = ['🍫', '🌹', '🍓', '✨', '💝'];
+            const icon = document.createElement('div');
+            icon.classList.add('floating-element');
+            icon.innerText = icons[Math.floor(Math.random() * icons.length)];
+            icon.style.left = Math.random() * 100 + 'vw';
+            icon.style.fontSize = (Math.random() * 20 + 20) + 'px';
+            icon.style.animationDuration = (Math.random() * 2 + 3) + 's';
+            document.body.appendChild(icon);
+            setTimeout(() => icon.remove(), 5000);
+        }
+    </script>
+</body>
+</html>
